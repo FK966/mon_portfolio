@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio — Fares | BTS SIO SISR</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#07090f; --s1:#0f1219; --s2:#161c28; --s3:#1e2535;
+  --acc:#22d3ee; --acc2:#818cf8; --grn:#34d399; --ylw:#fbbf24;
+  --txt:#e2e8f0; --mut:#64748b; --brd:rgba(255,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;min-height:100vh;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:.8rem 2rem;background:rgba(7,9,15,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--brd);}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;}
+.logo em{color:var(--acc);font-style:normal;}
+.navlinks{display:flex;gap:.2rem;list-style:none;}
+.navlinks button{background:none;border:none;cursor:pointer;font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:600;color:var(--mut);padding:.4rem .8rem;border-radius:.4rem;transition:color .2s,background .2s;}
+.navlinks button:hover{color:var(--txt);}
+.navlinks button.cur{color:var(--acc);background:rgba(34,211,238,.08);}
+
+.pg{display:none;min-height:100vh;padding:5.5rem 2rem 4rem;max-width:960px;margin:0 auto;}
+.pg.show{display:block;}
+#pg-home{display:flex;flex-direction:column;justify-content:center;padding-top:5.5rem;}
+
+.pill{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--brd);background:var(--s1);padding:.25rem .85rem;border-radius:2rem;font-size:.72rem;color:var(--mut);margin-bottom:1.3rem;width:fit-content;}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--grn);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.home-name{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;letter-spacing:-2.5px;line-height:1.02;margin-bottom:1rem;}
+.home-name .hi{color:var(--acc);}
+.home-sub{color:var(--mut);font-size:.98rem;max-width:48ch;font-weight:400;line-height:1.7;margin-bottom:1.8rem;}
+.home-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;}
+.chip{padding:.25rem .75rem;border-radius:2rem;font-size:.72rem;font-weight:700;border:1px solid;}
+.chip-c{color:var(--acc);border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.07);}
+.chip-g{color:var(--grn);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07);}
+.chip-y{color:var(--ylw);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.07);}
+.chip-v{color:var(--acc2);border-color:rgba(129,140,248,.3);background:rgba(129,140,248,.07);}
+.home-btns{display:flex;gap:.75rem;flex-wrap:wrap;}
+.btn{padding:.62rem 1.4rem;border-radius:.45rem;font-family:'Manrope',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;border:none;transition:transform .18s,box-shadow .18s,background .18s;}
+.btn-acc{background:var(--acc);color:#050810;box-shadow:0 0 22px rgba(34,211,238,.2);}
+.btn-acc:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(34,211,238,.35);}
+.btn-brd{background:transparent;color:var(--txt);border:1px solid var(--brd);}
+.btn-brd:hover{background:var(--s1);}
+
+.s-label{font-size:.67rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:.55rem;}
+.s-title{font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;letter-spacing:-.5px;margin-bottom:.5rem;}
+.s-sub{color:var(--mut);font-size:.88rem;margin-bottom:2.2rem;max-width:55ch;line-height:1.7;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.card{background:var(--s2);border:1px solid var(--brd);border-radius:.75rem;padding:1.4rem;transition:border-color .2s,transform .2s;}
+.card:hover{border-color:rgba(34,211,238,.22);transform:translateY(-3px);}
+.card.tc{border-top:2px solid var(--acc);}
+.card.tg{border-top:2px solid var(--grn);}
+.card.tv{border-top:2px solid var(--acc2);}
+.card.ty{border-top:2px solid var(--ylw);}
+.c-icon{font-size:1.4rem;margin-bottom:.65rem;}
+.card h3{font-weight:700;font-size:.9rem;margin-bottom:.3rem;}
+.card p{color:var(--mut);font-size:.82rem;line-height:1.65;}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.75rem;}
+.tag{padding:.1rem .48rem;border-radius:2rem;font-size:.65rem;font-weight:700;border:1px solid;}
+.tag-c{color:var(--acc);border-color:rgba(34,211,238,.25);background:rgba(34,211,238,.07);}
+.tag-g{color:var(--grn);border-color:rgba(52,211,153,.25);background:rgba(52,211,153,.07);}
+.tag-y{color:var(--ylw);border-color:rgba(251,191,36,.25);background:rgba(251,191,36,.07);}
+.tag-v{color:var(--acc2);border-color:rgba(129,140,248,.25);background:rgba(129,140,248,.07);}
+
+.hbox{background:var(--s2);border:1px solid var(--brd);border-left:3px solid var(--acc);border-radius:.75rem;padding:1.2rem 1.4rem;margin-bottom:1.1rem;}
+.hbox h3{font-weight:700;font-size:.95rem;margin-bottom:.35rem;}
+.hbox p{color:var(--mut);font-size:.83rem;line-height:1.7;}
+.stats{display:flex;gap:2.2rem;margin:1.3rem 0 2rem;}
+.sn{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--acc);line-height:1;}
+.sl{font-size:.7rem;color:var(--mut);margin-top:.15rem;}
+
+.tl{padding-left:1.3rem;border-left:2px solid var(--brd);}
+.tl-item{padding-bottom:2rem;position:relative;}
+.tl-dot{position:absolute;left:-1.82rem;top:.2rem;width:11px;height:11px;border-radius:50%;background:var(--acc);}
+.t-date{font-size:.68rem;color:var(--mut);font-weight:700;letter-spacing:.06em;margin-bottom:.18rem;}
+.t-title{font-weight:700;font-size:.95rem;margin-bottom:.15rem;}
+.t-org{font-size:.78rem;color:var(--acc);margin-bottom:.3rem;}
+.t-desc{color:var(--mut);font-size:.82rem;line-height:1.65;}
+
+/* ONGLETS E6 */
+.e6-tabs{display:flex;gap:.4rem;flex-wrap:wrap;padding-bottom:.8rem;margin-bottom:1.8rem;border-bottom:1px solid var(--brd);}
+.e6-tab{padding:.4rem 1rem;border-radius:.4rem;background:var(--s1);border:1px solid var(--brd);color:var(--mut);font-family:'Manrope',sans-serif;font-size:.76rem;font-weight:700;cursor:pointer;transition:all .18s;}
+.e6-tab:hover{color:var(--txt);border-color:rgba(34,211,238,.25);}
+.e6-tab.on{background:var(--acc);color:#050810;border-color:var(--acc);}
+.e6-panel{display:none;}
+.e6-panel.on{display:block;}
+
+/* PROJECT ROW */
+.prow{background:var(--s2);border:1px solid var(--brd);border-radius:.75rem;padding:1.3rem 1.4rem;margin-bottom:.85rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .2s;}
+.prow:hover{border-color:rgba(34,211,238,.2);}
+.p-ico{width:40px;height:40px;flex-shrink:0;border-radius:.5rem;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:rgba(34,211,238,.08);}
+.p-body{flex:1;min-width:0;}
+.p-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.22rem;}
+.p-head h3{font-weight:700;font-size:.9rem;}
+.p-status{font-size:.62rem;font-weight:800;padding:.08rem .5rem;border-radius:2rem;border:1px solid;white-space:nowrap;}
+.ps-ok{color:var(--grn);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.08);}
+.ps-wip{color:var(--ylw);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08);}
+.p-desc{color:var(--mut);font-size:.8rem;line-height:1.55;margin-bottom:.65rem;}
+.p-links{display:flex;gap:.4rem;flex-wrap:wrap;}
+
+/* BOUTONS FICHIERS — onclick au lieu de href */
+.flink{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .75rem;border-radius:.35rem;font-size:.72rem;font-weight:700;border:1px solid;transition:background .18s,transform .15s;cursor:pointer;background:none;font-family:'Manrope',sans-serif;}
+.flink:hover{transform:translateY(-1px);}
+.fl-pdf{color:var(--ylw);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.07);}
+.fl-pdf:hover{background:rgba(251,191,36,.18);}
+.fl-xls{color:var(--grn);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07);}
+.fl-xls:hover{background:rgba(52,211,153,.18);}
+.fl-lnk{color:var(--acc);border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.07);}
+.fl-lnk:hover{background:rgba(34,211,238,.18);}
+
+.hint-box{border:2px dashed var(--brd);border-radius:.75rem;padding:1.4rem;text-align:center;color:var(--mut);font-size:.8rem;line-height:1.7;margin-top:1rem;}
+.hint-box strong{color:var(--acc);}
+
+.clinks{display:flex;gap:.75rem;flex-wrap:wrap;}
+.clink{display:flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;background:var(--s2);border:1px solid var(--brd);border-radius:.5rem;color:var(--txt);font-size:.83rem;font-weight:600;transition:border-color .2s,background .2s;cursor:pointer;font-family:'Manrope',sans-serif;}
+.clink:hover{border-color:rgba(34,211,238,.35);background:var(--s3);}
+
+footer{text-align:center;padding:1.8rem;color:var(--mut);font-size:.73rem;border-top:1px solid var(--brd);}
+.fi{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;}
+.fi.v{opacity:1;transform:none;}
+
+@media(max-width:680px){
+  .navlinks{display:none;}
+  .grid2,.grid3{grid-template-columns:1fr;}
+  .stats{gap:1.4rem;}
+  .prow{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><em>//</em> Fares · BTS SIO SISR</div>
+  <ul class="navlinks">
+    <li><button onclick="go('home')" id="nb-home" class="cur">Accueil</button></li>
+    <li><button onclick="go('ecole')" id="nb-ecole">École</button></li>
+    <li><button onclick="go('bts')" id="nb-bts">BTS SIO</button></li>
+    <li><button onclick="go('entreprise')" id="nb-entreprise">Entreprise</button></li>
+    <li><button onclick="go('etudes')" id="nb-etudes">Études</button></li>
+    <li><button onclick="go('e6')" id="nb-e6">📁 Projets E6</button></li>
+    <li><button onclick="go('contact')" id="nb-contact">Contact</button></li>
+  </ul>
+</nav>
+
+<!-- ACCUEIL -->
+<div class="pg show" id="pg-home">
+  <div class="pill"><span class="pulse"></span>Alternant chez Helpline · Paris</div>
+  <div class="home-name">Bonjour,<br/>je suis <span class="hi">Fares</span> 👋</div>
+  <p class="home-sub">Étudiant en BTS SIO option <strong>SISR</strong> à Ingetis Paris 5e.<br/>
+  Bac Pro Systèmes Numériques · Stage 26 semaines DSI SNCF · Alternant Helpline.</p>
+  <div class="home-chips">
+    <span class="chip chip-c">Réseaux & Infra</span>
+    <span class="chip chip-g">Cybersécurité</span>
+    <span class="chip chip-y">Systèmes</span>
+    <span class="chip chip-v">Support IT</span>
+  </div>
+  <div class="home-btns">
+    <button class="btn btn-acc" onclick="go('e6')">📁 Mes projets E6</button>
+    <button class="btn btn-brd" onclick="go('contact')">Me contacter</button>
+  </div>
+</div>
+
+<!-- ÉCOLE -->
+
+<!-- ÉCOLE -->
+<div class="pg" id="pg-ecole">
+  <p class="s-label fi">Mon École</p>
+  <h2 class="s-title fi">Ingetis — Paris 5<sup>e</sup></h2>
+  <p class="s-sub fi">École d'ingénierie informatique privée, au cœur du Quartier Latin à Paris. Reconnue pour ses petites promotions, son ancrage professionnel et ses formations jusqu'au Bac+5.</p>
+
+  <div style="border-radius:.9rem;overflow:hidden;margin-bottom:1.5rem;border:1px solid var(--brd);position:relative;" class="fi">
+    <img src="https://www.ingetis.com/wp-content/uploads/2022/09/ingetis-ecole-informatique-paris.jpg" alt="Ingetis Paris" onerror="this.parentElement.style.background='var(--s2)';this.style.display='none'" style="width:100%;height:200px;object-fit:cover;display:block;"/>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:.8rem 1.2rem;background:linear-gradient(transparent,rgba(7,9,15,.95));">
+      <span style="font-size:.75rem;font-weight:700;color:var(--acc)">📍 62 bis rue Gay-Lussac, 75005 Paris · RER B Luxembourg</span>
+    </div>
+  </div>
+
+  <div class="hbox fi">
+    <h3>🏫 Qu'est-ce qu'Ingetis ?</h3>
+    <p>Ingetis est une <strong>école privée d'ingénierie informatique</strong> créée il y a plus de 15 ans, implantée dans le prestigieux <strong>5e arrondissement de Paris</strong>, à deux pas du Panthéon et de la Sorbonne. Elle accueille des étudiants du Bac+2 au Bac+5 dans des filières comme les réseaux, la cybersécurité, le développement logiciel et le cloud computing.<br/><br/>
+    Ingetis est certifiée <strong>CFA</strong> (Centre de Formation par Apprentissage) ce qui permet de suivre toutes ses formations en <strong>alternance</strong>. Elle est aussi certifiée <strong>Qualiopi</strong>, garantissant la qualité pédagogique, et fait partie du <strong>Campus Cyber</strong>, le hub national dédié à la cybersécurité en France. Ses diplômes sont reconnus par l'État via le <strong>RNCP niveaux 5 à 7</strong>.</p>
+  </div>
+
+  <div class="stats fi">
+    <div><div class="sn">15+</div><div class="sl">ans d'expérience</div></div>
+    <div><div class="sn">25</div><div class="sl">élèves max / promo</div></div>
+    <div><div class="sn">Bac+5</div><div class="sl">niveau max délivré</div></div>
+    <div><div class="sn">100%</div><div class="sl">alternance possible</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card tc fi">
+      <div class="c-icon">🎓</div>
+      <h3>Formations proposées</h3>
+      <p>BTS SIO (SLAM & SISR), BTS CIEL, Bachelor Informatique, Mastère Cybersécurité, Mastère Dev & IA, Mastère Data & Cloud. Toutes disponibles en alternance ou en formation initiale.</p>
+      <div class="tags"><span class="tag tag-c">BTS SIO</span><span class="tag tag-c">Bachelor</span><span class="tag tag-c">Mastère</span></div>
+    </div>
+    <div class="card tg fi">
+      <div class="c-icon">💡</div>
+      <h3>Pédagogie & Équipements</h3>
+      <p>Promotions limitées à <strong>25 élèves</strong> pour un suivi personnalisé. Licences <strong>JetBrains</strong> et <strong>Office 365</strong> offertes. Plateforme cloud dédiée et serveurs physiques pour les TP réseau et virtualisation.</p>
+      <div class="tags"><span class="tag tag-g">JetBrains</span><span class="tag tag-g">Office 365</span><span class="tag tag-g">TP Cloud</span></div>
+    </div>
+    <div class="card tv fi">
+      <div class="c-icon">🏆</div>
+      <h3>Certifications & Partenariats</h3>
+      <p>Certifiée <strong>CFA</strong> & <strong>Qualiopi</strong>. Partenariat pédagogique avec le <strong>CNAM Gay-Lussac</strong>. Membre du <strong>Campus Cyber</strong>, hub national de la cybersécurité française fondé en 2021.</p>
+      <div class="tags"><span class="tag tag-v">CFA</span><span class="tag tag-v">Qualiopi</span><span class="tag tag-v">Campus Cyber</span></div>
+    </div>
+    <div class="card ty fi">
+      <div class="c-icon">📍</div>
+      <h3>Comment y accéder ?</h3>
+      <p>Au cœur du <strong>Quartier Latin</strong>, 62 bis rue Gay-Lussac Paris 5e. Accessible en <strong>RER B</strong> (Luxembourg), <strong>Métro 10</strong> (Cluny-La Sorbonne), bus lignes 21, 27 et 38.</p>
+      <div class="tags"><span class="tag tag-y">Paris 5e</span><span class="tag tag-y">RER B</span><span class="tag tag-y">Quartier Latin</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- BTS SIO -->
+<div class="pg" id="pg-bts">
+  <p class="s-label fi">Ma Formation</p>
+  <h2 class="s-title fi">BTS SIO — Option <span style="color:var(--acc)">SISR</span></h2>
+  <p class="s-sub fi">Le BTS Services Informatiques aux Organisations prépare aux métiers de l'informatique en 2 ans. L'option SISR se spécialise dans les réseaux, les systèmes et la cybersécurité.</p>
+
+  <div style="border-radius:.9rem;overflow:hidden;margin-bottom:1.5rem;border:1px solid var(--brd);" class="fi">
+    <img src="https://www.campus-electronique.fr/wp-content/uploads/2021/05/bts-sio-sisr.jpg" alt="BTS SIO SISR" onerror="this.parentElement.style.background='var(--s2)';this.style.display='none'" style="width:100%;height:180px;object-fit:cover;display:block;"/>
+  </div>
+
+  <div class="hbox fi">
+    <h3>📚 C'est quoi le BTS SIO ?</h3>
+    <p>Le <strong>BTS SIO</strong> (Services Informatiques aux Organisations) est un diplôme d'État de niveau Bac+2 qui forme des techniciens supérieurs en informatique. Il existe en deux options : <strong>SLAM</strong> (développement logiciel) et <strong>SISR</strong> (réseaux et infrastructure). Je suis en option <strong>SISR</strong>, qui forme à l'administration des systèmes, la gestion des réseaux, la cybersécurité et la mise en place d'infrastructures informatiques pour les entreprises.<br/><br/>
+    La formation se déroule sur <strong>2 ans</strong>, en alternance chez <strong>Helpline</strong>. À l'issue du BTS, il est possible de poursuivre en Bachelor ou Mastère chez Ingetis.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card tc fi"><div class="c-icon">🌐</div><h3>Réseaux</h3><p>Configuration de routeurs et switchs Cisco, création de VLAN, mise en place de VPN, protocoles TCP/IP et IPv6.</p><div class="tags"><span class="tag tag-c">Cisco</span><span class="tag tag-c">VLAN</span><span class="tag tag-c">VPN</span></div></div>
+    <div class="card tv fi"><div class="c-icon">🖥️</div><h3>Systèmes</h3><p>Administration Linux et Windows Server, Active Directory, GPO, virtualisation avec Hyper-V et VMware.</p><div class="tags"><span class="tag tag-v">Linux</span><span class="tag tag-v">Win Server</span><span class="tag tag-v">VMware</span></div></div>
+    <div class="card tg fi"><div class="c-icon">🔒</div><h3>Cybersécurité</h3><p>Pare-feu pfSense, IDS/IPS, gestion des droits d'accès, conformité RGPD et sécurisation des infrastructures.</p><div class="tags"><span class="tag tag-g">pfSense</span><span class="tag tag-g">RGPD</span><span class="tag tag-g">IDS/IPS</span></div></div>
+    <div class="card ty fi"><div class="c-icon">☁️</div><h3>Cloud & Virtualisation</h3><p>Déploiement sur Azure, conteneurisation avec Docker, mise en place de services cloud et supervision.</p><div class="tags"><span class="tag tag-y">Azure</span><span class="tag tag-y">Docker</span></div></div>
+    <div class="card tc fi"><div class="c-icon">📊</div><h3>Supervision & ITSM</h3><p>Monitoring réseau avec Nagios/Zabbix, gestion des incidents via GLPI, suivi des tickets et des SLA.</p><div class="tags"><span class="tag tag-c">GLPI</span><span class="tag tag-c">Nagios</span><span class="tag tag-c">Zabbix</span></div></div>
+    <div class="card tv fi"><div class="c-icon">📋</div><h3>Documentation technique</h3><p>Rédaction de procédures, schémas réseau avec Draw.io et Visio, dossiers PRA/PCA et guides d'exploitation.</p><div class="tags"><span class="tag tag-v">Draw.io</span><span class="tag tag-v">Visio</span></div></div>
+  </div>
+
+  <div class="hbox fi" style="border-left-color:var(--grn);margin-top:1.5rem">
+    <h3>🎯 Les débouchés après le BTS SIO SISR</h3>
+    <p>Administrateur systèmes & réseaux · Technicien support IT · Technicien infrastructure · Responsable cybersécurité · Administrateur cloud · Chef de projet IT. Il est aussi possible de poursuivre en <strong>Bachelor</strong> ou <strong>Mastère</strong> pour atteindre le niveau Bac+3 à Bac+5.</p>
+  </div>
+</div>
+
+<!-- ENTREPRISE -->
+<div class="pg" id="pg-entreprise">
+  <p class="s-label fi">Mon Alternance</p>
+  <h2 class="s-title fi">Helpline</h2>
+  <p class="s-sub fi">Leader européen du Service Desk et de l'expérience utilisateur IT. C'est ici que je réalise mon alternance en BTS SIO SISR.</p>
+
+  <div style="border-radius:.9rem;overflow:hidden;margin-bottom:1.5rem;border:1px solid var(--brd);position:relative;" class="fi">
+    <img src="https://www.helpline.fr/wp-content/uploads/2021/03/helpline-service-desk.jpg" alt="Helpline Service Desk" onerror="this.parentElement.style.background='var(--s2)';this.parentElement.style.padding='2rem';this.style.display='none'" style="width:100%;height:200px;object-fit:cover;display:block;"/>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:.8rem 1.2rem;background:linear-gradient(transparent,rgba(7,9,15,.95));">
+      <span style="font-size:.75rem;font-weight:700;color:var(--grn)">🏢 Leader européen du Service Desk · 200+ clients · 50% du CAC 40</span>
+    </div>
+  </div>
+
+  <div class="hbox fi">
+    <h3>🏢 Qu'est-ce que Helpline ?</h3>
+    <p>Helpline est une <strong>Entreprise de Services du Numérique (ESN)</strong> française, fondée il y a plus de 20 ans. Elle est spécialisée dans la <strong>gestion du Service Desk</strong> et du support informatique pour les grandes entreprises. Helpline conçoit, met en place et opère des dispositifs de support IT sur-mesure pour les <strong>Directions des Systèmes d'Information (DSI)</strong>.<br/><br/>
+    Avec <strong>9 sites en Europe</strong> et plus de <strong>200 clients</strong>, dont <strong>50 % des entreprises du CAC 40</strong>, Helpline est le <strong>leader européen</strong> de l'expérience utilisateur dans le support informatique. Parmi ses clients : Midas, de grands groupes industriels, bancaires et logistiques.</p>
+  </div>
+
+  <div class="stats fi">
+    <div><div class="sn">20+</div><div class="sl">ans d'existence</div></div>
+    <div><div class="sn">200+</div><div class="sl">clients actifs</div></div>
+    <div><div class="sn">9</div><div class="sl">sites en Europe</div></div>
+    <div><div class="sn">50%</div><div class="sl">du CAC 40</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card tc fi">
+      <div class="c-icon">🎯</div>
+      <h3>Leur métier</h3>
+      <p>Helpline conçoit des <strong>Service Desk sur-mesure</strong> pour les DSI d'entreprises. Elle prend en charge l'intégralité du support IT : de la réception des appels/tickets jusqu'à la résolution des incidents, en passant par la gestion du parc informatique.</p>
+    </div>
+    <div class="card tg fi">
+      <div class="c-icon">🛠️</div>
+      <h3>Services proposés</h3>
+      <p>Support de proximité, Service Desk omnicanal (téléphone, mail, chat), déploiement de parcs informatiques, support vidéo à distance, <strong>QR Code Express</strong> pour assistance rapide, gestion des mots de passe.</p>
+    </div>
+    <div class="card tv fi">
+      <div class="c-icon">⚙️</div>
+      <h3>Outils & ServiceNow</h3>
+      <p>Solutions HTS propriétaires (Planning, Self Help, Virtual Agent). Certifications ITSM, KPI & SLA.</p>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--brd)">
+        <p style="font-size:.78rem;color:var(--mut);margin-bottom:.8rem">🎫 <strong style="color:var(--txt)">ServiceNow</strong> — Plateforme ITSM utilisée au quotidien pour gérer les tickets, incidents et demandes utilisateurs.</p>
+        <button onclick="openFile('https://helplineit.service-now.com/auth_redirect.do?sysparm_stack=no&sysparm_url=https%3A%2F%2Flogin.microsoftonline.com%2Fe1ffe413-68d6-4603-bb4e-7e95c2f0f58d%2Fsaml2%3FSAMLRequest%3DlVJdj9owEPwrkd%252Fz4UASYhEkCqqKdL1GB%252B1D34y9AUuOnXodrv33DYbTXR96VSU%252F7c7OzM56ibzX%252BcDWoz%252BbJ%252FgxAvroZ68NslunIaMzzHJUyAzvAZkXbL%252F%252B%252FMDyJGODs94Kq0m0RgTnlTUba3Dswe3BXZSAr08PDTl7PyBL0zPoQSsDyid4a8fGPifC9qnhl4GfIJGWRNvJhDL8yvY6q%252B1JmaRXwlm0nbfmShRGgXYdzOksLheyjOdlNouPxznEFdSFyLusKxYyDduQ6KN1AsKyDem4RiDRbtuQ%252FeOmqhdFzqGUWVkJKnIKs7Kihewgp7yujxMQW46oLvA6ijjCzqDnxjckz%252FIynsRpfcgyNr0ZTcqi%252Bk6i9h7TB2WkMqf3Mz3eQMg%252BHQ5t3H7ZHwLBRUlwjxP6v%252BP8Bg5DlBM7WS1DEixYd29P%252Fb4r%252FnJfsvq3%252FDJ9K3KXHNjV%252FW7bWq3Er2ittX3eOOB%252B2si7EcJxeu7%252F7oMmNFSUjLsAZaPBAYTqFEiSru6yf%252F7m1W8%253D%26RelayState%3Dhttps%253A%252F%252Fhelplineit.service-now.com%252Fnavpage.do')" style="display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);border-radius:.45rem;color:var(--acc);font-family:'Manrope',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;width:fit-content" onmouseover="this.style.background='rgba(34,211,238,.2)'" onmouseout="this.style.background='rgba(34,211,238,.1)'">🔗 Ouvrir ServiceNow Helpline</button>
+      </div>
+    </div>
+    <div class="card ty fi">
+      <div class="c-icon">💼</div>
+      <h3>Mon rôle chez Helpline</h3>
+      <p>En alternance chez Helpline, je travaille au sein de l'équipe support IT. Mes missions : traitement des <strong>tickets N1/N2</strong>, assistance technique aux utilisateurs, rédaction de procédures, participation aux projets d'infrastructure et suivi des <strong>SLA</strong> clients.</p>
+      <div class="tags" style="margin-top:.8rem"><span class="tag tag-y">Support N1/N2</span><span class="tag tag-y">Ticketing</span><span class="tag tag-y">SLA</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ÉTUDES -->
+<div class="pg" id="pg-etudes">
+  <p class="s-label fi">Mon Parcours</p>
+  <h2 class="s-title fi">Mes études</h2>
+  <p class="s-sub fi">Depuis le Bac Pro jusqu'au BTS SIO, voici mon chemin dans l'informatique et les réseaux.</p>
+
+  <div class="hbox fi" style="border-left-color:var(--acc)">
+    <h3>🎯 Mon parcours en résumé</h3>
+    <p>J'ai commencé par un <strong>Bac Pro Systèmes Numériques</strong> option IR qui m'a donné les bases solides en réseaux et maintenance informatique. J'ai ensuite effectué un <strong>stage de 26 semaines à la DSI de la SNCF</strong>, une expérience très enrichissante au sein d'un grand groupe. Aujourd'hui je poursuis en <strong>BTS SIO SISR</strong> en alternance chez <strong>Helpline</strong> pour approfondir mes compétences en infrastructure IT.</p>
+  </div>
+
+  <div class="tl fi">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="t-date">2023 — 2025 · EN COURS</div>
+      <div class="t-title">BTS SIO — Option SISR</div>
+      <div class="t-org">Ingetis — Paris 5e</div>
+      <p class="t-desc">Formation en alternance chez Helpline. Au programme : administration des réseaux, virtualisation des systèmes, cybersécurité, supervision et gestion de l'infrastructure IT d'entreprise. Réalisation de 5 situations professionnelles pour l'épreuve E6.</p>
+      <div class="tags" style="margin-top:.5rem"><span class="tag tag-c">SISR</span><span class="tag tag-c">Alternance</span><span class="tag tag-c">Ingetis</span><span class="tag tag-c">Helpline</span></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--ylw)"></div>
+      <div class="t-date">STAGE — 26 SEMAINES</div>
+      <div class="t-title">Stagiaire Informatique</div>
+      <div class="t-org" style="color:var(--ylw)">SNCF — Direction des Systèmes d'Information</div>
+      <p class="t-desc">Stage de 26 semaines au service informatique du groupe SNCF, au sein de la <strong>Direction des Systèmes d'Information (DSI)</strong>. Missions réalisées : support technique N1/N2 auprès des agents, inventaire et gestion du parc informatique, déploiement et configuration de postes de travail, assistance à la résolution d'incidents. Une expérience professionnelle majeure dans un grand groupe industriel français.</p>
+      <div class="tags" style="margin-top:.5rem"><span class="tag tag-y">DSI SNCF</span><span class="tag tag-y">26 semaines</span><span class="tag tag-y">Parc informatique</span><span class="tag tag-y">Support IT</span></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--grn)"></div>
+      <div class="t-date">2020 — 2023</div>
+      <div class="t-title">Bac Pro Systèmes Numériques — option IR (Informatique & Réseaux)</div>
+      <div class="t-org" style="color:var(--grn)">Lycée [Nom] — [Ville]</div>
+      <p class="t-desc">Formation aux fondamentaux des systèmes numériques et des réseaux informatiques. Au programme : câblage réseau structuré, maintenance matérielle des postes de travail, installation et configuration de systèmes d'exploitation (Windows & Linux), notions de dépannage et premiers projets d'infrastructure. Ce Bac Pro m'a donné les bases techniques solides pour poursuivre en BTS SIO.</p>
+      <div class="tags" style="margin-top:.5rem"><span class="tag tag-g">Bac Pro</span><span class="tag tag-g">Réseaux</span><span class="tag tag-g">Maintenance</span><span class="tag tag-g">Systèmes</span></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="pg" id="pg-e6">
+  <p class="s-label fi">Épreuve E6 · BTS SIO</p>
+  <h2 class="s-title fi">Mes Situations Professionnelles</h2>
+  <p class="s-sub fi">Retrouvez mes fiches E6, dossiers techniques et livrables. Cliquez sur 📄 PDF ou 📊 Excel pour ouvrir vos fichiers.</p>
+  <div class="e6-tabs fi">
+    <button class="e6-tab on"  onclick="etab('all')">🗂️ Tous</button>
+    <button class="e6-tab"     onclick="etab('reseau')">🌐 Réseaux</button>
+    <button class="e6-tab"     onclick="etab('systeme')">🖥️ Systèmes</button>
+    <button class="e6-tab"     onclick="etab('secu')">🔒 Sécurité</button>
+    <button class="e6-tab"     onclick="etab('sncf')">🚆 SNCF</button>
+    <button class="e6-tab"     onclick="etab('helpline')">🏢 Helpline</button>
+  </div>
+
+  <div class="e6-panel on" id="ep-all">
+    <div class="prow fi">
+      <div class="p-ico">🌐</div>
+      <div class="p-body">
+        <div class="p-head"><h3>SP1 — Mise en place d'un réseau LAN segmenté</h3><span class="p-status ps-ok">✓ Terminé</span></div>
+        <p class="p-desc">Configuration VLAN, DHCP/DNS, interconnexion des équipements et tests de connectivité.</p>
+        <div class="p-links">
+          <button class="flink fl-pdf" onclick="openFile('https://drive.google.com/file/d/14Z1KqpTv_UpYWWRZIABY9bOCEZgRNf7H/view?usp=drive_link')">📄 Fiche PDF</button>
+          <button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP1')">📊 Tableau Excel</button>
+        </div>
+      </div>
+    </div>
+    <div class="prow fi">
+      <div class="p-ico">🖥️</div>
+      <div class="p-body">
+        <div class="p-head"><h3>SP2 — Déploiement Windows Server & Active Directory</h3><span class="p-status ps-ok">✓ Terminé</span></div>
+        <p class="p-desc">Installation Windows Server, configuration Active Directory, gestion des GPO et des droits d'accès.</p>
+        <div class="p-links">
+          <button class="flink fl-pdf" onclick="openFile('LIEN_PDF_SP2')">📄 Fiche PDF</button>
+          <button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP2')">📊 Tableau Excel</button>
+        </div>
+      </div>
+    </div>
+    <div class="prow fi">
+      <div class="p-ico">🔒</div>
+      <div class="p-body">
+        <div class="p-head"><h3>SP3 — Sécurisation pare-feu pfSense & VPN</h3><span class="p-status ps-wip">⏳ En cours</span></div>
+        <p class="p-desc">Configuration pfSense, règles de filtrage, VPN site-à-site et analyse des journaux de sécurité.</p>
+        <div class="p-links">
+          <button class="flink fl-pdf" onclick="openFile('LIEN_PDF_SP3')">📄 Fiche PDF</button>
+          <button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP3')">📊 Tableau Excel</button>
+        </div>
+      </div>
+    </div>
+    <div class="prow fi">
+      <div class="p-ico">🚆</div>
+      <div class="p-body">
+        <div class="p-head"><h3>SP4 — Gestion du parc informatique · SNCF</h3><span class="p-status ps-ok">✓ Terminé</span></div>
+        <p class="p-desc">Stage 26 semaines à la DSI SNCF — inventaire du parc, déploiement postes, support N1/N2 aux agents.</p>
+        <div class="p-links">
+          <button class="flink fl-pdf" onclick="openFile('LIEN_PDF_SP4')">📄 Fiche PDF</button>
+          <button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP4')">📊 Tableau Excel</button>
+          <button class="flink fl-lnk" onclick="openFile('LIEN_RAPPORT_STAGE')">🔗 Rapport de stage</button>
+        </div>
+      </div>
+    </div>
+    <div class="prow fi">
+      <div class="p-ico">🏢</div>
+      <div class="p-body">
+        <div class="p-head"><h3>SP5 — Service Desk & Support utilisateurs · Helpline</h3><span class="p-status ps-wip">⏳ En cours</span></div>
+        <p class="p-desc">Traitement des incidents N1/N2, gestion des tickets ITSM, rédaction de procédures et suivi des SLA.</p>
+        <div class="p-links">
+          <button class="flink fl-pdf" onclick="openFile('LIEN_PDF_SP5')">📄 Fiche PDF</button>
+          <button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP5')">📊 Tableau Excel</button>
+        </div>
+      </div>
+    </div>
+    <div class="hint-box fi">
+      💡 Pour ajouter vos autres fichiers : uploadez sur <strong>Google Drive</strong> → partagez → copiez le lien → remplacez <strong>LIEN_PDF_SP2</strong> etc. dans le code HTML.
+    </div>
+  </div>
+
+  <div class="e6-panel" id="ep-reseau">
+    <div class="prow fi"><div class="p-ico">🌐</div><div class="p-body"><div class="p-head"><h3>SP1 — Réseau LAN segmenté en VLAN</h3><span class="p-status ps-ok">✓ Terminé</span></div><p class="p-desc">VLAN, DHCP/DNS, interconnexion équipements.</p><div class="p-links"><button class="flink fl-pdf" onclick="openFile('https://drive.google.com/file/d/14Z1KqpTv_UpYWWRZIABY9bOCEZgRNf7H/view?usp=drive_link')">📄 Fiche PDF</button><button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP1')">📊 Excel</button></div></div></div>
+  </div>
+
+  <div class="e6-panel" id="ep-systeme">
+    <div class="prow fi"><div class="p-ico">🖥️</div><div class="p-body"><div class="p-head"><h3>SP2 — Windows Server & Active Directory</h3><span class="p-status ps-ok">✓ Terminé</span></div><p class="p-desc">AD, GPO, gestion utilisateurs et droits d'accès.</p><div class="p-links"><button class="flink fl-pdf" onclick="openFile('LIEN_PDF_SP2')">📄 Fiche PDF</button><button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP2')">📊 Excel</button></div></div></div>
+  </div>
+
+  <div class="e6-panel" id="ep-secu">
+    <div class="prow fi"><div class="p-ico">🔒</div><div class="p-body"><div class="p-head"><h3>SP3 — Pare-feu pfSense & VPN site-à-site</h3><span class="p-status ps-wip">⏳ En cours</span></div><p class="p-desc">Filtrage, VPN, analyse des logs de sécurité.</p><div class="p-links"><button class="flink fl-pdf" onclick="openFile('LIEN_PDF_SP3')">📄 Fiche PDF</button><button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP3')">📊 Excel</button></div></div></div>
+  </div>
+
+  <div class="e6-panel" id="ep-sncf">
+    <div class="prow fi"><div class="p-ico">🚆</div><div class="p-body"><div class="p-head"><h3>SP4 — Gestion du parc informatique · SNCF</h3><span class="p-status ps-ok">✓ Terminé</span></div><p class="p-desc">Stage 26 semaines DSI SNCF — inventaire, déploiement postes, support N1/N2.</p><div class="p-links"><button class="flink fl-pdf" onclick="openFile('LIEN_PDF_SP4')">📄 Fiche PDF</button><button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP4')">📊 Excel</button><button class="flink fl-lnk" onclick="openFile('LIEN_RAPPORT_STAGE')">🔗 Rapport</button></div></div></div>
+  </div>
+
+  <div class="e6-panel" id="ep-helpline">
+    <div class="prow fi"><div class="p-ico">🏢</div><div class="p-body"><div class="p-head"><h3>SP5 — Service Desk · Helpline</h3><span class="p-status ps-wip">⏳ En cours</span></div><p class="p-desc">Incidents N1/N2, ticketing ITSM, rédaction de procédures, suivi SLA.</p><div class="p-links"><button class="flink fl-pdf" onclick="openFile('LIEN_PDF_SP5')">📄 Fiche PDF</button><button class="flink fl-xls" onclick="openFile('LIEN_EXCEL_SP5')">📊 Excel</button></div></div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="pg" id="pg-contact">
+  <p class="s-label fi" style="text-align:center">Contact</p>
+  <h2 class="s-title fi" style="text-align:center">Me contacter</h2>
+  <p class="s-sub fi" style="text-align:center;max-width:100%;margin-bottom:2rem">N'hésitez pas à me joindre pour toute question ou opportunité !</p>
+  <div class="clinks fi" style="justify-content:center">
+    <button class="clink" onclick="openFile('mailto:fares@email.com')">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c8aea9baadbb88ada5a9a1a4e6aba7a5">[email&#160;protected]</a></button>
+    <button class="clink" onclick="openFile('https://linkedin.com')">💼 LinkedIn</button>
+    <button class="clink" onclick="openFile('https://github.com')">🐙 GitHub</button>
+    <button class="clink" onclick="openFile('tel:+33600000000')">📞 06 00 00 00 00</button>
+  </div>
+</div>
+
+<footer>© 2025 Fares — Portfolio BTS SIO SISR · Ingetis Paris · Helpline</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const PGS = ['home','ecole','bts','entreprise','etudes','e6','contact'];
+
+function go(id) {
+  PGS.forEach(p => {
+    const el = document.getElementById('pg-' + p);
+    const btn = document.getElementById('nb-' + p);
+    if (el) el.classList.remove('show');
+    if (btn) btn.classList.remove('cur');
+  });
+  const t = document.getElementById('pg-' + id);
+  if (t) t.classList.add('show');
+  const b = document.getElementById('nb-' + id);
+  if (b) b.classList.add('cur');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  setTimeout(reveal, 80);
+}
+
+const ETABS = ['all','reseau','systeme','secu','sncf','helpline'];
+function etab(id) {
+  ETABS.forEach(t => {
+    const el = document.getElementById('ep-' + t);
+    if (el) el.classList.toggle('on', t === id);
+  });
+  document.querySelectorAll('.e6-tab').forEach((b,i) => b.classList.toggle('on', ETABS[i] === id));
+  setTimeout(reveal, 40);
+}
+
+function openFile(url) {
+  if (!url || url.startsWith('LIEN_')) {
+    alert('📎 Ce fichier n\'est pas encore ajouté.\nVa sur Google Drive → partage → copie le lien → remplace dans le code HTML.');
+    return;
+  }
+  window.open(url, '_blank');
+}
+
+function reveal() {
+  document.querySelectorAll('.fi').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight + 40) el.classList.add('v');
+  });
+}
+reveal();
+window.addEventListener('scroll', reveal);
+</script>
+</body>
+</html>
